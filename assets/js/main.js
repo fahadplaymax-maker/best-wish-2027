@@ -443,8 +443,8 @@
   const ANSWERS = {
     yes:
       "<strong>Dil khush ho gaya! ✨</strong>" +
-      "Naya saal sach mein khoobsurat ho gaya. Ab batao... kab aur kahan baat karein?" +
-      "<small>Jaldi nahi — jab tumhara dil kare. Main intezaar karunga. 🌙</small>",
+      "Naya saal sach mein khoobsurat ho gaya. Nayi shuruaat pakki — aur dil khushiyon se bhar gaya hai! 🎉" +
+      "<small>Bas itni si baat, aur mera naya saal ban gaya. ✨</small>",
     later:
       "<strong>Koi baat nahi. 🌙</strong>" +
       "Main samajhta hoon. Naya saal tumhare liye khushiyon wala ho, aur jab dil kare... baat kar lena." +
