@@ -1,0 +1,258 @@
+/* ══════════════════════════════════════════════════════════════
+   Chapter 01 — The ride
+   ══════════════════════════════════════════════════════════════ */
+
+.ride,
+.feelings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+  align-items: center;
+}
+
+.ride__copy {
+  max-width: 540px;
+}
+
+.ride__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.8rem;
+  list-style: none;
+}
+.ride__chips li {
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 225, 190, 0.16);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.ride__visual {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  perspective: 1200px;
+}
+
+.ride-card {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  aspect-ratio: 1.12 / 1;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 222, 180, 0.2);
+  border-radius: 30px;
+  background: linear-gradient(180deg, #08051f 0%, #1a0d44 34%, #42195f 62%, #8a2e68 82%, #d75b6f 96%, #ffb27c 100%);
+  box-shadow: 0 46px 90px -36px rgba(0, 0, 0, 0.9), 0 0 90px -28px rgba(255, 120, 175, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: rotateY(-4deg) rotateX(1.5deg);
+  transition: transform 0.8s var(--ease-out), box-shadow 0.8s ease;
+  will-change: transform;
+}
+.ride__visual:hover .ride-card {
+  box-shadow: 0 56px 100px -36px rgba(0, 0, 0, 0.95), 0 0 120px -24px rgba(255, 120, 175, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: rotateY(0deg) rotateX(0deg) translateY(-6px);
+}
+
+.ride-card__glow {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  z-index: 0;
+  width: 86%;
+  aspect-ratio: 2.4 / 1;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 55%, rgba(255, 196, 150, 0.8) 0%, rgba(255, 122, 160, 0.38) 38%, transparent 72%);
+  filter: blur(16px);
+  transform: translateX(-50%);
+  animation: horizonPulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.ride-card__stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.ride-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff6e8;
+  box-shadow: 0 0 6px rgba(255, 238, 215, 0.85);
+  animation: rideTwinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.ride-card__moon {
+  position: absolute;
+  top: 10.5%;
+  right: 11%;
+  z-index: 1;
+  width: clamp(42px, 8.5%, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset -15px -7px 0 0 #ffe8c1;
+  filter: drop-shadow(0 0 16px rgba(255, 220, 165, 0.52));
+  transform: rotate(-18deg) scale(0.86);
+}
+
+.ride-card__mountains {
+  position: absolute;
+  right: 0;
+  bottom: 18%;
+  left: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 46%;
+  pointer-events: none;
+}
+
+.ride-card__road {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 23%;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 185, 170, 0.42);
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 0%, rgba(255, 140, 160, 0.24), transparent 65%),
+    linear-gradient(180deg, #1a1234 0%, #0d0820 46%, #060311 100%);
+  box-shadow: 0 -14px 36px -8px rgba(255, 120, 150, 0.28), inset 0 1px 0 rgba(255, 220, 200, 0.12);
+}
+.road-line {
+  position: absolute;
+  top: 52%;
+  left: 0;
+  width: calc(100% + 150px);
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(255, 224, 170, 0.82) 0 70px, transparent 70px 150px);
+  filter: drop-shadow(0 0 6px rgba(255, 200, 150, 0.55));
+  animation: roadMove 0.95s linear infinite;
+  will-change: transform;
+}
+
+.ride-card__bike {
+  position: absolute;
+  bottom: 5.5%;
+  left: 47%;
+  z-index: 3;
+  width: min(78%, 430px);
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5));
+  transform: translate3d(-50%, 0, 0);
+  animation: bikeBob 1.7s ease-in-out infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+.bike-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.bike-spin {
+  animation: wheelSpin 0.72s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+.bike-heart {
+  animation: heartBeat 1.25s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bike-beam {
+  opacity: 0.7;
+  mix-blend-mode: screen;
+  animation: beamPulse 3.2s ease-in-out infinite;
+}
+
+.speed {
+  position: absolute;
+  z-index: 2;
+  height: 2px;
+  border-radius: 100px;
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 205, 0.75));
+  opacity: 0;
+  animation: speedDash 1.5s linear infinite;
+  pointer-events: none;
+}
+.speed--one { top: 50%; left: 17%; width: 56px; animation-delay: -0.2s; }
+.speed--two { top: 59%; left: 11%; width: 96px; animation-delay: -0.85s; }
+.speed--three { top: 67%; left: 19%; width: 42px; animation-delay: -1.25s; }
+
+.ride-card__frame {
+  position: absolute;
+  inset: 11px;
+  z-index: 5;
+  border: 1px solid rgba(255, 230, 195, 0.16);
+  border-radius: 21px;
+  pointer-events: none;
+}
+
+.ride-card__caption {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.05rem;
+  left: 1.4rem;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: clamp(0.5rem, 1.1vw, 0.62rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 232, 0.74);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+.ride-card__caption span:last-child {
+  color: var(--gold-bright);
+}
+
+@keyframes horizonPulse {
+  from { opacity: 0.72; transform: translateX(-50%) scale(0.95); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.07); }
+}
+@keyframes rideTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.65); }
+  50% { opacity: var(--o, 0.9); transform: scale(1); }
+}
+@keyframes roadMove {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-150px, 0, 0); }
+}
+@keyframes bikeBob {
+  0%, 100% { transform: translate3d(-50%, 0, 0) rotate(-0.4deg); }
+  50% { transform: translate3d(-50%, -4px, 0) rotate(0.4deg); }
+}
+@keyframes wheelSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(0.84); }
+  18% { transform: scale(1.16); }
+  34% { transform: scale(0.95); }
+  50% { transform: scale(1.06); }
+  70% { transform: scale(0.88); }
+}
+@keyframes beamPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.95; }
+}
+@keyframes speedDash {
+  0% { opacity: 0; transform: translateX(45px); }
+  28% { opacity: 0.65; }
+  100% { opacity: 0; transform: translateX(-125px); }
+}
